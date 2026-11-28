@@ -44,7 +44,7 @@ if(isset($_GET['remover'])){
     }
 }
 
-// Prepara edição (Só busca os dados no banco)
+// Prepara edição
 if(isset($_GET['editar'])){
     $id_editar = (int) $_GET['editar'];
     $consulta_edit = "SELECT * FROM produtos WHERE Id = $id_editar";
@@ -55,9 +55,7 @@ if(isset($_GET['editar'])){
     }
 }
 
-
 // Salvar edição
-
 if(isset($_POST['salvar_edicao'])){
     $id_editar = (int) $_POST['id_produto'];
     $nome = $_POST['nome'];
@@ -66,18 +64,17 @@ if(isset($_POST['salvar_edicao'])){
     $categoria = $_POST['categoria'];
     $badge = $_POST['badge'];
     
-    // Busca a imagem atual pra saber se vai trocar ou não
     $consulta_atual = "SELECT Imagem FROM produtos WHERE Id = $id_editar";
     $res_atual = banco($server, $user, $password, $db, $consulta_atual);
     $linha_atual = $res_atual->fetch_assoc();
     $imagem_atual = $linha_atual ? $linha_atual['Imagem'] : '';
     
-    $caminho_banco = $imagem_atual; // Por padrão, mantém a atual
+    $caminho_banco = $imagem_atual;
 
-    // Se o usuário enviou uma nova imagem, faz o upload e substitui
+    // Se o usuário enviou uma nova imagem
     if(isset($_FILES['imagem']) && $_FILES['imagem']['error'] == UPLOAD_ERR_OK){
         $arquivo = $_FILES['imagem'];
-        $limite = 2 * 1024 * 1024;
+        $limite = 2 * 1024 * 1024; // 2MB
 
         if($arquivo['size'] > $limite){
             $mensagem = "A imagem deve ter no máximo 2MB.";
@@ -89,13 +86,10 @@ if(isset($_POST['salvar_edicao'])){
                 'Badge' => $badge, 'Imagem' => $imagem_atual
             ];
         } else {
-            $info = finfo_open(FILEINFO_MIME_TYPE);
-            $mime = finfo_file($info, $arquivo['tmp_name']);
-            finfo_close($info);
+            $extensao = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
+            $extensoes_permitidas = ['jpg', 'jpeg', 'png', 'webp'];
 
-            $tipos_permitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-
-            if(!isset($tipos_permitidos[$mime])){
+            if(!in_array($extensao, $extensoes_permitidas)){
                 $mensagem = "Formato inválido. Use JPG, PNG ou WEBP.";
                 $tipo_mensagem = "erro";
                 $editando = true;
@@ -108,11 +102,10 @@ if(isset($_POST['salvar_edicao'])){
                 $pasta = __DIR__ . '/uploads/';
                 if(!is_dir($pasta)) mkdir($pasta, 0755, true);
 
-                $nome_novo = bin2hex(random_bytes(16)) . '.' . $tipos_permitidos[$mime];
+                $nome_novo = bin2hex(random_bytes(16)) . '.' . $extensao;
                 $destino = $pasta . $nome_novo;
 
                 if(move_uploaded_file($arquivo['tmp_name'], $destino)){
-                    // Apaga a imagem antiga SE ela for da pasta uploads
                     if(strpos($imagem_atual, 'uploads/') === 0 && file_exists($imagem_atual)){
                         unlink($imagem_atual);
                     }
@@ -136,12 +129,11 @@ if(isset($_POST['salvar_edicao'])){
 
         $mensagem = "Produto atualizado com sucesso!";
         $tipo_mensagem = "sucesso";
-        $editando = false; // Volta pra lista
+        $editando = false;
     }
 }
 
 // Cadastrar novo produto
-
 if(isset($_POST['cadastrar_produto'])){
     $nome = $_POST['nome'];
     $preco = $_POST['preco'];
@@ -157,20 +149,17 @@ if(isset($_POST['cadastrar_produto'])){
             $mensagem = "A imagem deve ter no máximo 2MB.";
             $tipo_mensagem = "erro";
         } else {
-            $info = finfo_open(FILEINFO_MIME_TYPE);
-            $mime = finfo_file($info, $arquivo['tmp_name']);
-            finfo_close($info);
+            $extensao = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
+            $extensoes_permitidas = ['jpg', 'jpeg', 'png', 'webp'];
 
-            $tipos_permitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-
-            if(!isset($tipos_permitidos[$mime])){
+            if(!in_array($extensao, $extensoes_permitidas)){
                 $mensagem = "Formato inválido. Use JPG, PNG ou WEBP.";
                 $tipo_mensagem = "erro";
             } else {
                 $pasta = __DIR__ . '/uploads/';
                 if(!is_dir($pasta)) mkdir($pasta, 0755, true);
 
-                $nome_novo = bin2hex(random_bytes(16)) . '.' . $tipos_permitidos[$mime];
+                $nome_novo = bin2hex(random_bytes(16)) . '.' . $extensao;
                 $destino = $pasta . $nome_novo;
 
                 if(move_uploaded_file($arquivo['tmp_name'], $destino)){
@@ -310,7 +299,7 @@ if(isset($_POST['cadastrar_produto'])){
                             </div>
                             <div class="admin-produto-botoes">
                                 <a href="admin.php?editar=<?php echo $prod['Id']; ?>" class="botao editar">Editar</a>
-                                <a href="admin.php?remover=<?php echo $prod['Id']; ?>" class="botao remover">Remover</a>
+                                <a href="admin.php?remover=<?php echo $prod['Id']; ?>" class="botao remover" onclick="return confirm('Tem certeza que deseja remover este produto?');">Remover</a>
                             </div>
                         </div>
                         <?php
