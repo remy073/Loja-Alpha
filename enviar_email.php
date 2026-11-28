@@ -31,8 +31,8 @@ function enviarEmailRecuperacao($destinatario, $token) {
         $mail->send();
         return true;
     } catch (Exception $e) {
-        file_put_contents('erro_email.log', date('Y-m-d H:i:s') . ' - Erro: ' . $mail->ErrorInfo . "\n", FILE_APPEND);
-        return false;
+        error_log('Erro PHPMailer: ' . $mail->ErrorInfo);  
+        echo 'Falha no envio. Consulte o log do PHP.'; 
     }
 }
 ?>
