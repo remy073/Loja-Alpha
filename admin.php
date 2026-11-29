@@ -32,6 +32,9 @@ if(isset($_GET['remover'])){
         if(strpos($linha_img['Imagem'], 'uploads/') === 0 && file_exists($linha_img['Imagem'])){
             unlink($linha_img['Imagem']);
         }
+
+        $delete_itens = "DELETE FROM itens_venda WHERE Id_Produto = $id_remover";
+        banco($server, $user, $password, $db, $delete_itens);
         
         $delete = "DELETE FROM produtos WHERE Id = $id_remover";
         banco($server, $user, $password, $db, $delete);
@@ -159,7 +162,7 @@ if(isset($_POST['cadastrar_produto'])){
                 $pasta = __DIR__ . '/uploads/';
                 if(!is_dir($pasta)) mkdir($pasta, 0755, true);
 
-                $nome_novo = bin2hex(random_bytes(16)) . '.' . $extensao;
+                $nome_novo = bin2hex(random_bytes(8)) . '.' . $extensao;
                 $destino = $pasta . $nome_novo;
 
                 if(move_uploaded_file($arquivo['tmp_name'], $destino)){
@@ -299,7 +302,7 @@ if(isset($_POST['cadastrar_produto'])){
                             </div>
                             <div class="admin-produto-botoes">
                                 <a href="admin.php?editar=<?php echo $prod['Id']; ?>" class="botao editar">Editar</a>
-                                <a href="admin.php?remover=<?php echo $prod['Id']; ?>" class="botao remover" onclick="return confirm('Tem certeza que deseja remover este produto?');">Remover</a>
+                                <a href="admin.php?remover=<?php echo $prod['Id']; ?>" class="botao remover">Remover</a>
                             </div>
                         </div>
                         <?php

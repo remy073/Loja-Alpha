@@ -34,7 +34,8 @@ if(isset($Entrar)){
 // FINALIZAR VENDA
 if(isset($Finalizar)){
     $sessao = "nao";
-    if(isset($_SESSION['login'])) $sessao = $_SESSION['login'];
+    if(isset($_SESSION['login']))
+    $sessao = $_SESSION['login'];
     teste_login($sessao);
 
     $email = $_SESSION['email'];
