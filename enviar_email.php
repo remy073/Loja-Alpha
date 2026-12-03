@@ -12,8 +12,8 @@ function enviarEmailRecuperacao($destinatario, $token) {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'lojaalpha.recuperacao@gmail.com'; 
-        $mail->Password   = ''; // LEMBRAR DE ADICIONAR A SENHA NESSE CARAI
+        $mail->Username   = 'lojaalpha.recuperacao@gmail.com'; // ou substitua pelo seu email de recuperação
+        $mail->Password   = ''; // lembrar de adicionar a senha nesse carai
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // TLS
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
