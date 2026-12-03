@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    /* 1. NAVBAR AO ROLAR */
+    /*  NAVBAR AO ROLAR */
     const header = document.querySelector('.header');
     if (header) {
         window.addEventListener('scroll', () => {
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* 2. SCROLL SUAVE */
+    /*  SCROLL SUAVE */
     document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {
             const alvo = document.querySelector(link.getAttribute('href'));
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* 3. BOTÃO VOLTAR AO TOPO */
+    /*  BOTÃO VOLTAR AO TOPO */
     const btnTopo = document.createElement('button');
     btnTopo.className = 'voltar-topo';
     btnTopo.setAttribute('aria-label', 'Voltar ao topo');
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => btnTopo.classList.toggle('visivel', window.scrollY > 400));
     btnTopo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    /* 4. REVEAL */
+    /*  REVEAL */
     const elementosReveal = document.querySelectorAll('.produto, .painel, .vitrine-cabecalho, .item');
     elementosReveal.forEach(el => el.classList.add('reveal'));
     const observer = new IntersectionObserver((entries) => {
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.1 });
     elementosReveal.forEach(el => observer.observe(el));
 
-    /* 5. FILTRO DE CATEGORIA */
+    /*  FILTRO DE CATEGORIA */
     const botoesCategoria = document.querySelectorAll('.categoria');
     const cards = document.querySelectorAll('.produto');
     botoesCategoria.forEach(botao => {
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* 6. MENSAGEM FLASH */
+    /*  MENSAGEM FLASH */
     function mostrarFlash(texto) {
         const msg = document.createElement('div');
         msg.className = 'flash-msg';
@@ -70,14 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     }
 
-    /* 7. CONTADOR ANIMADO */
+    /*  CONTADOR ANIMADO */
     const badge = document.querySelector('.carrinho-badge');
     if (badge) {
         badge.style.transform = 'scale(1.3)';
         setTimeout(() => badge.style.transform = 'scale(1)', 300);
     }
 
-    /* 8. ADICIONAR AO CARRINHO VIA AJAX */
+    /*  ADICIONAR AO CARRINHO VIA AJAX */
     document.querySelectorAll('.botao-carrinho[data-id]').forEach(btn => {
         btn.addEventListener('click', async (e) => {
             e.preventDefault();
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* 9. PESQUISA DINÂMICA (DROPDOWN) */
+    /*  PESQUISA DINÂMICA (DROPDOWN) */
     const campoBusca = document.getElementById('campoBusca');
     const resultados = document.getElementById('buscaResultados');
 
