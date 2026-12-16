@@ -30,3 +30,5 @@ Loja virtual de produtos fitness (roupas, acessórios e suplementos) da marca Bl
 
 *  Clone o repositório para a pasta `htdocs` do XAMPP:
 *  git clone https://github.com/remy073/Loja-Alpha.git
+
+  [![Architecture diagram of remy073/loja-alpha](https://gitdiagram.com/remy073/loja-alpha/diagram.png)](https://gitdiagram.com/remy073/loja-alpha?utm_source=readme&utm_medium=picture)
